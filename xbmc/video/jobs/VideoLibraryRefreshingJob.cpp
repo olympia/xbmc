@@ -492,13 +492,17 @@ bool CVideoLibraryRefreshingJob::Work(CVideoDatabase &db)
         else if (scraper->Content() == ADDON::ContentType::MUSICVIDEOS)
           heading = 20393;
         askedForLocalInfo = true;
-        if (CGUIDialogYesNo::ShowAndGetInput(heading, 20446))
+        bool isCancelled{false};
+        if (CGUIDialogYesNo::ShowAndGetInput(heading, 20446, isCancelled, "", "",
+                                             CGUIDialogYesNo::NO_TIMEOUT))
         {
           hasDetails = false;
           ignoreNfo = true;
           scraperUrl.Clear();
           scraper = originalScraper;
         }
+        else if (isCancelled)
+          return false;
       }
     }
 
